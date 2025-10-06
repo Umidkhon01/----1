@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СРСП №1 - Практическое сравнение JavaScript и jQuery</title>
+
+    <!-- Подключение современного шрифта -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff, #cbebff);
+            color: #2c3e50;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            text-align: center;
+            background: linear-gradient(90deg, #007bff, #00d4ff);
+            color: white;
+            padding: 30px 10px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            margin: 0;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        section {
+            text-align: center;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #007bff;
+        }
+
+        p {
+            font-size: 18px;
+            color: #444;
+        }
+
+        .code-block {
+            width: 90%;
+            max-width: 500px;
+            padding: 25px;
+            margin: 25px auto;
+            border-radius: 15px;
+            font-size: 18px;
+            text-align: center;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .js-block {
+            border: 2px solid #ef0000;
+            background: linear-gradient(145deg, #ff4c4c, #ff0202);
+            color: white;
+        }
+
+        .jquery-block {
+            border: 2px solid #006fff;
+            background: linear-gradient(145deg, #00a6ff, #0073ff);
+            color: white;
+        }
+
+        .code-block:hover {
+            transform: scale(1.03);
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 10px;
+            font-weight: bold;
+            color: white;
+            font-size: 16px;
+            border: none;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        #js-toggle-button {
+            background-color: #28a745;
+        }
+
+        #js-toggle-button:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+        }
+
+        #jquery-toggle-button {
+            background-color: #a00cfd;
+        }
+
+        #jquery-toggle-button:hover {
+            background-color: #7b07c5;
+            transform: translateY(-2px);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        hr {
+            border: none;
+            height: 2px;
+            background-color: #007bff;
+            width: 80%;
+            margin: 40px auto;
+            border-radius: 5px;
+        }
+
+        footer {
+            background-color: #007bff;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 14px;
+            margin-top: 40px;
+            letter-spacing: 0.5px;
+        }
+    </style>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>СРСП №1 — Практическое сравнение JavaScript и jQuery</h1>
+        <p>Тема: Скрытие элементов — сравнение подходов JS и jQuery</p>
+    </header>
+
+    <section>
+        <h2>1. Чистый JavaScript (Vanilla JS)</h2>
+        <p>Используется метод <code>.classList.toggle('hidden')</code> для управления видимостью элемента.</p>
+
+        <button id="js-toggle-button">Скрыть / Показать (JavaScript)</button>
+
+        <div id="js-content" class="code-block js-block">
+            ✅ Этот блок управляется <b>чистым JavaScript</b>.  
+            Для скрытия используется добавление и удаление CSS-класса <code>hidden</code> (через <b>classList.toggle()</b>).
+        </div>
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>2. Библиотека jQuery</h2>
+        <p>Здесь применяется метод <code>.slideToggle(400)</code> — плавное анимированное скрытие элемента.</p>
+
+        <button id="jquery-toggle-button">Скрыть / Показать (jQuery)</button>
+
+        <div id="jquery-content" class="code-block jquery-block">
+            💡 Этот блок управляется <b>jQuery</b>.  
+            Используется встроенная функция <b>.slideToggle()</b>, которая плавно скрывает и показывает элемент с анимацией.
+        </div>
+    </section>
+
+    <footer>
+        Выполнил студент: <b>Икрамов Умидхон Асадович</b> | Дисциплина: <b>Веб программирование </b> 
+    </footer>
+
+    <script>
+        // === Vanilla JS ===
+        document.addEventListener('DOMContentLoaded', function() {
+            const jsButton = document.getElementById('js-toggle-button');
+            const jsContent = document.getElementById('js-content');
+            jsButton.addEventListener('click', function() {
+                jsContent.classList.toggle('hidden');
+            });
+        });
+
+        // === jQuery ===
+        $(document).ready(function() {
+            $('#jquery-toggle-button').click(function() {
+                $('#jquery-content').slideToggle(400);
+            });
+        });
+    </script>
+
+</body>
+</html>
